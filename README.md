@@ -46,3 +46,38 @@ taskflow/
     ├── App.css
     ├── App.tsx
     └── main.tsx
+## Getting Started
+
+## Getting Started
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/digvijaypokhriyal587-a11y/taskflow.git](https://github.com/digvijaypokhriyal587-a11y/taskflow.git)
+   cd taskflow
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open in your browser**
+   Visit `http://localhost:5173`
+
+## Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite development server with HMR |
+| `npm run build` | Builds the app for production |
+| `npm run lint` | Runs ESLint to check for code issues |
+| `npm run preview` | Previews the production build locally |
+
+## Author
+
+- **Digvijay Pokhriyal** — [GitHub](https://github.com/digvijaypokhriyal587-a11y)
