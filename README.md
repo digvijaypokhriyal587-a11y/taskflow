@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive task management board built with **React 18**, **TypeScript**, and **Vite** as part of **React 18 Training – Session 1 (Assignment 1: Static Board)**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Add tasks:** Create new tasks with trimmed input validation.
+- **Toggle completion:** Mark tasks as active or done with strikethrough styling.
+- **Inline title editing:** Click **Edit** or double-click a task title to rename it in place (`Save` / `Cancel`).
+- **Delete tasks:** Remove tasks with immutable state updates.
+- **Filter & count:** Switch between **All**, **Active**, and **Done** views with a live count of open tasks.
+- **Empty state:** Displays a helpful message when no tasks match the current view.
+- **Persistent storage:** Automatically saves tasks to the browser's `localStorage` via a custom `useLocalStorage` hook.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18** (`react`, `react-dom`)
+- **TypeScript** (`@types/react`, `@types/react-dom` v18)
+- **Vite** (dev server & bundler)
+- **CSS3** (custom dark-theme styling)
+- **ESLint**
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```text
+taskflow/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── src/
+    ├── components/
+    │   ├── AddTaskForm.tsx
+    │   ├── Header.tsx
+    │   ├── TaskBoard.tsx
+    │   ├── TaskCard.tsx
+    │   └── TaskList.tsx
+    ├── features/
+    ├── hooks/
+    │   └── useLocalStorage.ts
+    ├── pages/
+    ├── services/
+    ├── store/
+    ├── types/
+    │   └── task.ts
+    ├── App.css
+    ├── App.tsx
+    └── main.tsx
