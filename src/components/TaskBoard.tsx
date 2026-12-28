@@ -20,12 +20,10 @@ export function TaskBoard() {
       title,
       completed: false,
     };
-    // Immutable update: creates a new array instead of mutating `tasks`
     setTasks((prevTasks) => [...prevTasks, newTask]);
   }
 
   function handleToggleTask(id: string) {
-    // Immutable update: maps to a new array with a new object for the toggled task
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task
@@ -34,15 +32,8 @@ export function TaskBoard() {
   }
 
   function handleDeleteTask(id: string) {
-    // Immutable update: filters out the deleted task into a new array
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   }
-
-  const visibleTasks = tasks.filter((task) => {
-    if (filter === 'active') return !task.completed;
-    if (filter === 'done') return task.completed;
-    return true;
-  });
 
   function handleEditTask(id: string, newTitle: string) {
     setTasks((prevTasks) =>
@@ -51,6 +42,12 @@ export function TaskBoard() {
       )
     );
   }
+
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === 'active') return !task.completed;
+    if (filter === 'done') return task.completed;
+    return true;
+  });
 
   const openTaskCount = tasks.filter((task) => !task.completed).length;
 
